@@ -9,7 +9,7 @@ import net.dryuf.cmdline.command.AbstractCommand;
 import net.dryuf.cmdline.command.CommandContext;
 import org.apache.pdfbox.pdmodel.PDDocument;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.nio.file.Paths;
 import java.util.ListIterator;
 import java.util.concurrent.TimeUnit;

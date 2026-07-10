@@ -10,7 +10,7 @@ import org.apache.pdfbox.cos.COSStream;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.common.PDStream;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.IOException;

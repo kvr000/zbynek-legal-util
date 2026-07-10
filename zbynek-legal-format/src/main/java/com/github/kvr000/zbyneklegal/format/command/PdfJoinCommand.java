@@ -17,7 +17,7 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.nio.file.Paths;
 import java.util.LinkedHashMap;
 import java.util.List;

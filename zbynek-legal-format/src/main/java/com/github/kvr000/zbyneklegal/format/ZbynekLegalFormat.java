@@ -39,8 +39,8 @@ import net.dryuf.cmdline.command.CommandContext;
 import net.dryuf.cmdline.command.HelpOfHelpCommand;
 import net.dryuf.cmdline.command.RootCommandContext;
 
-import javax.inject.Inject;
-import javax.inject.Singleton;
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;

@@ -1,6 +1,6 @@
 package com.github.kvr000.zbyneklegal.format.storage;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;

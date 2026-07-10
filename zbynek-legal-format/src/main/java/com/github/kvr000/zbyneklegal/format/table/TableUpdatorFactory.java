@@ -2,7 +2,7 @@ package com.github.kvr000.zbyneklegal.format.table;
 
 import org.apache.commons.io.FilenameUtils;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 import java.io.IOException;
 import java.nio.file.Path;
 
