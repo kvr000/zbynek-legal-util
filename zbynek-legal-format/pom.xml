@@ -14,7 +14,7 @@
 		<maven-surefire-plugin.version>3.0.0-M5</maven-surefire-plugin.version>
 		<maven-shade-plugin.version>3.2.4</maven-shade-plugin.version>
 
-		<lombok.version>1.18.46</lombok.version>
+		<lombok.version>1.18.48</lombok.version>
 
 		<testng.version>7.12.0</testng.version>
 
@@ -59,6 +59,17 @@
 				<configuration>
 					<source>${javac.version}</source>
 					<target>${javac.version}</target>
+					<parameters>true</parameters>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+					<compilerArgs>
+						<arg>-Xlint:all,-processing</arg>
+					</compilerArgs>
 				</configuration>
 			</plugin>
 
@@ -109,14 +120,9 @@
 							<goal>create-executable</goal>
 						</goals>
 						<configuration>
-							<vmParams></vmParams>
+							<vmParams>-Djava.awt.headless=true</vmParams>
 							<sort>true</sort>
 							<resourceConfigs>
-								<resourceConfig>
-									<pattern>glob:**</pattern>
-									<type>dir</type>
-									<remove>true</remove>
-								</resourceConfig>
 							</resourceConfigs>
 							<input>target/zbynek-legal-format.jar</input>
 						</configuration>
