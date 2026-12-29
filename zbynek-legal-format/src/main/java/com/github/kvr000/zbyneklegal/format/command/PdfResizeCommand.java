@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import net.dryuf.cmdline.command.AbstractCommand;
 import net.dryuf.cmdline.command.CommandContext;
+import org.apache.commons.io.IOUtils;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
@@ -19,11 +20,14 @@ import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 
 import jakarta.inject.Inject;
+
+import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
@@ -93,25 +97,30 @@ public class PdfResizeCommand extends AbstractCommand
 	public int execute() throws Exception
 	{
 		Stopwatch watch = Stopwatch.createStarted();
+		List<Closeable> toClose = new ArrayList<>();
 
 		try (PDDocument output = new PDDocument()) {
 			for (String input : options.input) {
-				mergeResizedDocument(output, input);
+				Closeable closeable = mergeResizedDocument(output, input);
 			}
 			output.save(new File(mainOptions.getOutput()));
+		} finally {
+			IOUtils.closeQuietly(toClose);
 		}
 
 		log.info("Processed in {} ms", watch.elapsed(TimeUnit.MILLISECONDS));
 		return EXIT_SUCCESS;
 	}
 
-	private void mergeResizedDocument(PDDocument doc, String inputName) throws IOException
+	private Closeable mergeResizedDocument(PDDocument doc, String inputName) throws IOException
 	{
+		Closeable closeable = null;
 		try (
 			PDDocument input = Loader.loadPDF(new File(inputName));
 			PdfRenderer renderer = new PdfRenderer(input);
-			CloseableIterator<Path> images = renderer.renderImages(Paths.get(inputName), "jpeg", options.scale, options.quality)
 		) {
+			CloseableIterator<Path> images = renderer.renderImages(Paths.get(inputName), "jpeg", options.scale, options.quality);
+			closeable = images;
 			if (doc.getDocumentInformation().getMetadataKeys().isEmpty()) {
 				for (String key: input.getDocumentInformation().getMetadataKeys()) {
 					doc.getDocumentInformation().setCustomMetadataValue(key, input.getDocumentInformation().getCustomMetadataValue(key));
@@ -132,6 +141,10 @@ public class PdfResizeCommand extends AbstractCommand
 
 				doc.addPage(outputPage);
 			}
+			closeable = null;
+			return images;
+		} finally {
+			IOUtils.close(closeable);
 		}
 	}
 
